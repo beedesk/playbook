@@ -1,0 +1,73 @@
+# General
+
+## GEN-PR-PROCESS: drafts, merge commits, bots do not merge
+
+- **Rule:** Bot pull requests stay drafts until Thomas says otherwise. History moves by merge commits only: no rebase, no force-push. Bots never merge. Several open pull requests at once is fine for now, because any one of them is easy to drop.
+- **Why:** A draft can be discarded without rewriting shared history.
+- **Applies to:** Every bot that opens a pull request.
+- **Exceptions:** none
+- **Enforced by:** manual review
+- **Evidence:** none recorded
+
+## GEN-BRANCH-INFLIGHT: branch from the newest in-flight work
+
+- **Rule:** Before branching, check open pull requests and release trackers. Build on the newest in-flight branch that touches the same files.
+- **Why:** A branch cut from a stale default misses the change already in flight on those files.
+- **Applies to:** Any change whose files overlap an open pull request.
+- **Exceptions:** none
+- **Enforced by:** manual review
+- **Evidence:** [django-trusts-zero #63](https://github.com/django-trusts/django-trusts-zero/pull/63), [#64](https://github.com/django-trusts/django-trusts-zero/pull/64), and [#65](https://github.com/django-trusts/django-trusts-zero/pull/65) were built on Zero `dev`, which [#62](https://github.com/django-trusts/django-trusts-zero/pull/62) replaces.
+
+## GEN-RELEASE-FREEZE: leave the release path alone
+
+- **Rule:** During a release freeze, leave the release path alone — pins, versions, CI, and packaging — until the release ships.
+- **Why:** A correct change on that path still blocks the release.
+- **Applies to:** Pins, version numbers, CI, and packaging while a release is frozen.
+- **Exceptions:** none
+- **Enforced by:** manual review
+- **Evidence:** [django-trusts-zero #63](https://github.com/django-trusts/django-trusts-zero/pull/63) was the right idea at the wrong time.
+
+## GEN-FIX-BROKEN-ONLY: a fix needs a failing test
+
+- **Rule:** A fix needs a test that fails on the current code. A guard against a value the code no longer produces is not a pull request.
+- **Why:** The failing test is what shows the code is broken now.
+- **Applies to:** Bug-fix pull requests.
+- **Exceptions:** none
+- **Enforced by:** manual review
+- **Evidence:** [django-trusts #382](https://github.com/django-trusts/django-trusts/pull/382) (closed). It rejected `'(1=1)'`, which nothing emits anymore.
+
+## GEN-COMMENTS-KEEP-WHY: keep comments that carry a rule
+
+- **Rule:** Delete a comment only when it narrates the code, or when the pull request names the test that now enforces what the comment said. Rationale, constraints, and TODOs stay.
+- **Why:** A comment that states a constraint is part of the rule until a test takes over.
+- **Applies to:** Comment deletions.
+- **Exceptions:** none
+- **Enforced by:** manual review
+- **Evidence:** [django-trusts-zero #65](https://github.com/django-trusts/django-trusts-zero/pull/65) cut real rules: the compiler owns the permission hop (`registration.py`), why membership does not open the group editor (`views.py`), why W342 is silenced (`tests/settings.py`), admin registration gating and AutoField keeping the 0001 keys (`apps.py`), and the anonymous-settlor TODO (`query.py`).
+
+## GEN-ALLOWLIST-STRICT: do not bless a retiring module
+
+- **Rule:** Keep public allowlists strict. Never bless a module the project is retiring.
+- **Why:** An allowlist entry is a public promise.
+- **Applies to:** Public allowlists.
+- **Exceptions:** none
+- **Enforced by:** manual review
+- **Evidence:** [django-trusts-zero #64](https://github.com/django-trusts/django-trusts-zero/pull/64) allowlisted `trusts.utils`, which Thomas wants off the top level.
+
+## GEN-COMMIT-IDENTITY: commit as Grok For Thomas
+
+- **Rule:** Bots commit as `Grok For Thomas <thomasleaf+grok@gmail.com>`.
+- **Why:** That author is the bot Thomas runs. `Cursor Agent` does not identify it.
+- **Applies to:** Every commit a bot pushes.
+- **Exceptions:** none
+- **Enforced by:** manual review
+- **Evidence:** none recorded
+
+## GEN-PR-BODY-PROOF: show layout and the statement delta
+
+- **Rule:** Every pull request body includes a layout check and the statement delta. See [PY-LAYOUT](python.md#py-layout-public-surface-first) and [PY-STMT-BUDGET](python.md#py-stmt-budget-report-statement-growth).
+- **Why:** Review needs the layout and the size change in the description.
+- **Applies to:** Every pull request.
+- **Exceptions:** none
+- **Enforced by:** manual review
+- **Evidence:** none recorded
