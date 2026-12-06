@@ -56,12 +56,12 @@
 
 ## GEN-COMMIT-IDENTITY: commit as Grok For Thomas
 
-- **Rule:** Bots commit as `Grok For Thomas <thomasleaf+grok@gmail.com>`.
-- **Why:** That author is the bot Thomas runs. `Cursor Agent` does not identify it.
+- **Rule:** The git author and committer are `Grok For Thomas <thomasleaf+grok@gmail.com>`, set with repo-local `user.name` and `user.email`.
+- **Why:** The environment default is `Cursor Agent <cursoragent@cursor.com>`. The author line has to name the bot Thomas runs.
 - **Applies to:** Every commit a bot pushes.
-- **Exceptions:** none
+- **Exceptions:** GitHub attributes `thomasleaf+grok@gmail.com` to the [grokforthomas](https://github.com/grokforthomas) account, so the commit page shows that user. The environment SSH-signs with a key GitHub does not have (`unknown_key`), so the badge stays Unverified. The commit-msg hook appends `Co-authored-by: Grok Bot for Thomas <grokforthomas@users.noreply.github.com>`.
 - **Enforced by:** manual review
-- **Evidence:** none recorded
+- **Evidence:** [beedesk/playbook@e1fff8b](https://github.com/beedesk/playbook/commit/e1fff8bb4398c8aff40b91ffd5290fb3154216beb424c92b90c46102ca247d9c). The author line is the required identity. The page shows grokforthomas, Unverified, and the co-author trailer.
 
 ## GEN-PR-BODY-PROOF: show layout and the statement delta
 
