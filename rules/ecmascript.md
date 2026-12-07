@@ -1,0 +1,3 @@
+# ECMAScript
+
+no rules yet
