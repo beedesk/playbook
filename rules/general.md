@@ -2,7 +2,7 @@
 
 ## GEN-PR-PROCESS: drafts, merge commits, bots do not merge
 
-- **Rule:** Bot pull requests stay drafts until Thomas says otherwise. History moves by merge commits only: no rebase, no force-push. Bots never merge. Several open pull requests at once is fine for now, because any one of them is easy to drop.
+- **Rule:** Bot pull requests stay drafts until the maintainer says otherwise. History moves by merge commits only: no rebase, no force-push. Bots never merge. Several open pull requests at once is fine for now, because any one of them is easy to drop.
 - **Why:** A draft can be discarded without rewriting shared history.
 - **Applies to:** Every bot that opens a pull request.
 - **Exceptions:** none
@@ -36,6 +36,15 @@
 - **Enforced by:** manual review
 - **Evidence:** [django-trusts #382](https://github.com/django-trusts/django-trusts/pull/382) (closed). It rejected `'(1=1)'`, which nothing emits anymore.
 
+## GEN-RULE-SHIPS-WITH-CHECK: a rule lands with its check
+
+- **Rule:** Each new rule ships with an automated check and a test that fails when the violation comes back. A weekly scan only finds candidates.
+- **Why:** A scan that files rules on a weekly pass drifts. The check is what makes the rule hold. The scan's job is to propose candidates.
+- **Applies to:** Every new playbook entry.
+- **Exceptions:** A note with no check stays in [candidates.md](candidates.md).
+- **Enforced by:** manual review
+- **Evidence:** none recorded
+
 ## GEN-COMMENTS-KEEP-WHY: keep comments that carry a rule
 
 - **Rule:** Delete a comment only when it narrates the code, or when the pull request names the test that now enforces what the comment said. Rationale, constraints, and TODOs stay.
@@ -52,16 +61,16 @@
 - **Applies to:** Public allowlists.
 - **Exceptions:** none
 - **Enforced by:** manual review
-- **Evidence:** [django-trusts-zero #64](https://github.com/django-trusts/django-trusts-zero/pull/64) allowlisted `trusts.utils`, which Thomas wants off the top level.
+- **Evidence:** [django-trusts-zero #64](https://github.com/django-trusts/django-trusts-zero/pull/64) allowlisted `trusts.utils`. [`scripts/check_public_core_api.py`](https://github.com/django-trusts/django-trusts-zero/blob/21c3a32737e7334996c1c546e6ee28361095d343/scripts/check_public_core_api.py) drops that module from the public allowlist.
 
-## GEN-COMMIT-IDENTITY: commit as Grok For Thomas
+## GEN-COMMIT-IDENTITY: commit as the configured bot
 
-- **Rule:** The git author and committer are `Grok For Thomas <thomasleaf+grok@gmail.com>`, set with repo-local `user.name` and `user.email`.
-- **Why:** The environment default is `Cursor Agent <cursoragent@cursor.com>`. The author line has to name the bot Thomas runs.
+- **Rule:** The git author and committer are `<bot-name> <bot-email>`, set with repo-local `user.name` and `user.email`.
+- **Why:** The environment default is a different identity. The author line has to name the bot the maintainer runs.
 - **Applies to:** Every commit a bot pushes.
-- **Exceptions:** GitHub attributes `thomasleaf+grok@gmail.com` to the [grokforthomas](https://github.com/grokforthomas) account, so the commit page shows that user. The SSH key that signs the commit belongs to [cursoragent](https://github.com/cursoragent). GitHub verifies that key for author `Cursor Agent <cursoragent@cursor.com>` and reports `unknown_key` for this author, so the badge stays Unverified. The commit-msg hook appends `Co-authored-by: Grok Bot for Thomas <grokforthomas@users.noreply.github.com>`.
+- **Exceptions:** The host may attribute the address to an account, the signing key may belong to a different author, and a commit-msg hook may append a co-author trailer.
 - **Enforced by:** manual review
-- **Evidence:** [beedesk/playbook@e1fff8b](https://github.com/beedesk/playbook/commit/e1fff8bb4398c8aff40b91ffd5290fb3154216beb424c92b90c46102ca247d9c) (`unknown_key`, shown as grokforthomas, with the co-author trailer). The same key verifies for `Cursor Agent` on [django-trusts@f57a301](https://github.com/django-trusts/django-trusts/commit/f57a3016f470af57ecd151ea787222e79c2124fa).
+- **Evidence:** none recorded
 
 ## GEN-PR-BODY-PROOF: show layout and the statement delta
 

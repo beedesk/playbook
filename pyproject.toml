@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "playbook-checks"
+version = "0.1.0"
+description = "AST checks for the playbook's Python rules."
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+playbook-checks = "playbook_checks.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["checks/python"]
+
+[tool.pytest.ini_options]
+pythonpath = ["checks/python", "tests"]
+testpaths = ["tests"]
+
+[tool.playbook.rules."PY-SQL-NO-INTERPOLATION"]
+enabled = true
+
+[tool.playbook.rules."PY-NO-SILENT-EXCEPT"]
+enabled = true
+
+[tool.playbook.rules."PY-SUPPRESSION-NEEDS-REASON"]
+enabled = true
+
+[tool.playbook.rules."PY-NO-EVAL"]
+enabled = true
+
+[tool.playbook.rules."PY-ENV-IN-CONFIG-ONLY"]
+enabled = true
+allowed = ["settings.py", "settings/", "config.py", "conftest.py"]
+
+[tool.playbook.rules."PY-LLM-GATEWAY-ONLY"]
+enabled = false
+allowed = []
+
+[tool.playbook.rules."PY-MODEL-NAME-REGISTRY"]
+enabled = false
+allowed = []

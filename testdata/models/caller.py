@@ -1,0 +1,8 @@
+PRIMARY = "gpt-4o"
+CLAUDE = "claude-3-opus-20240229"
+GROK = "grok-4"
+GEMINI = "gemini-2.0-flash"
+TINY = "o1"
+MINI = "o3-mini"
+NEXT = "o4-mini"
+NOTE = "use gpt-4o-mini for the short path"
