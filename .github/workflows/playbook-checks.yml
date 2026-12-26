@@ -1,0 +1,68 @@
+name: playbook checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - name: Checkout
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')
+          url="https://github.com/${{ github.repository }}.git"
+          trace=$(mktemp)
+          if ! GIT_TRACE_PACKET=1 git -c "http.extraheader=AUTHORIZATION: basic ${auth}" ls-remote "$url" HEAD >/dev/null 2>"$trace"; then
+            rm -f "$trace"
+            echo "Could not read the remote object format" >&2
+            exit 1
+          fi
+          if grep -q 'object-format=sha256' "$trace"; then
+            format=sha256
+          else
+            format=sha1
+          fi
+          rm -f "$trace"
+          echo "Remote object format: ${format}"
+          cd "${GITHUB_WORKSPACE}"
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+          git -c "init.defaultObjectFormat=${format}" -c "http.extraheader=AUTHORIZATION: basic ${auth}" clone --no-tags "$url" .
+          local_format=$(git rev-parse --show-object-format)
+          echo "Local object format: ${local_format}"
+          test "$local_format" = "$format"
+          target="${{ github.sha }}"
+          pr="${{ github.event.pull_request.number }}"
+          head="${{ github.event.pull_request.head.sha }}"
+          if git cat-file -e "${target}^{commit}" 2>/dev/null; then
+            echo "Checking out github.sha ${target}"
+          elif [ -n "$pr" ] && git -c "http.extraheader=AUTHORIZATION: basic ${auth}" fetch --no-tags origin "refs/pull/${pr}/merge" && [ "$(git rev-parse FETCH_HEAD)" = "$target" ]; then
+            echo "Checking out github.sha ${target} from refs/pull/${pr}/merge"
+          elif [ -n "$head" ]; then
+            git -c "http.extraheader=AUTHORIZATION: basic ${auth}" fetch --no-tags origin "refs/heads/${HEAD_REF}"
+            target="$head"
+            echo "github.sha was not fetchable; checking out PR head ${target}"
+          else
+            echo "Commit ${target} is not in the clone" >&2
+            exit 1
+          fi
+          git checkout --detach "$target"
+          echo "HEAD $(git rev-parse HEAD)"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Test
+        run: pytest
+      - name: Scan the checker
+        run: python -m playbook_checks checks/python/playbook_checks
