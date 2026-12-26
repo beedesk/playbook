@@ -2,7 +2,7 @@
 
 ## GEN-PR-PROCESS: drafts, merge commits, bots do not merge
 
-- **Rule:** Bot pull requests stay drafts until Thomas says otherwise. History moves by merge commits only: no rebase, no force-push. Bots never merge. Several open pull requests at once is fine for now, because any one of them is easy to drop.
+- **Rule:** Bot pull requests stay drafts until the maintainer says otherwise. History moves by merge commits only: no rebase, no force-push. Bots never merge. Several open pull requests at once is fine for now, because any one of them is easy to drop.
 - **Why:** A draft can be discarded without rewriting shared history.
 - **Applies to:** Every bot that opens a pull request.
 - **Exceptions:** none
@@ -36,6 +36,15 @@
 - **Enforced by:** manual review
 - **Evidence:** [django-trusts #382](https://github.com/django-trusts/django-trusts/pull/382) (closed). It rejected `'(1=1)'`, which nothing emits anymore.
 
+## GEN-RULE-SHIPS-WITH-CHECK: a rule lands with its check
+
+- **Rule:** Each new rule ships with an automated check and a test that fails when the violation comes back. A weekly scan only finds candidates.
+- **Why:** A scan that files rules on a weekly pass drifts. The check is what makes the rule hold. The scan's job is to propose candidates.
+- **Applies to:** Every new playbook entry.
+- **Exceptions:** A note with no check stays in [candidates.md](candidates.md).
+- **Enforced by:** manual review
+- **Evidence:** none recorded
+
 ## GEN-COMMENTS-KEEP-WHY: keep comments that carry a rule
 
 - **Rule:** Delete a comment only when it narrates the code, or when the pull request names the test that now enforces what the comment said. Rationale, constraints, and TODOs stay.
@@ -52,7 +61,7 @@
 - **Applies to:** Public allowlists.
 - **Exceptions:** none
 - **Enforced by:** manual review
-- **Evidence:** [django-trusts-zero #64](https://github.com/django-trusts/django-trusts-zero/pull/64) allowlisted `trusts.utils`, which Thomas wants off the top level.
+- **Evidence:** [django-trusts-zero #64](https://github.com/django-trusts/django-trusts-zero/pull/64) allowlisted `trusts.utils`. [`scripts/check_public_core_api.py`](https://github.com/django-trusts/django-trusts-zero/blob/21c3a32737e7334996c1c546e6ee28361095d343/scripts/check_public_core_api.py) drops that module from the public allowlist.
 
 ## GEN-COMMIT-IDENTITY: commit as `<model nickname> For Thomas`
 
