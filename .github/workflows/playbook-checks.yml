@@ -16,6 +16,7 @@ jobs:
       - name: Checkout
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           set -euo pipefail
           auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')
@@ -42,13 +43,12 @@ jobs:
           target="${{ github.sha }}"
           pr="${{ github.event.pull_request.number }}"
           head="${{ github.event.pull_request.head.sha }}"
-          head_ref="${{ github.event.pull_request.head.ref }}"
           if git cat-file -e "${target}^{commit}" 2>/dev/null; then
             echo "Checking out github.sha ${target}"
           elif [ -n "$pr" ] && git -c "http.extraheader=AUTHORIZATION: basic ${auth}" fetch --no-tags origin "refs/pull/${pr}/merge" && [ "$(git rev-parse FETCH_HEAD)" = "$target" ]; then
             echo "Checking out github.sha ${target} from refs/pull/${pr}/merge"
           elif [ -n "$head" ]; then
-            git -c "http.extraheader=AUTHORIZATION: basic ${auth}" fetch --no-tags origin "refs/heads/${head_ref}"
+            git -c "http.extraheader=AUTHORIZATION: basic ${auth}" fetch --no-tags origin "refs/heads/${HEAD_REF}"
             target="$head"
             echo "github.sha was not fetchable; checking out PR head ${target}"
           else
