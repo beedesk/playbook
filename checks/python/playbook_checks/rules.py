@@ -115,7 +115,7 @@ def _llm(path: str, tree: ast.AST, config: PlaybookConfig) -> list[Finding]:
                 if prefix is not None:
                     found.append((node.lineno, _LLM, _llm_import_message(prefix)))
         elif isinstance(node, ast.ImportFrom) and node.module:
-            prefix = _sdk_prefix(node.module, settings.sdks)
+            prefix = _import_from_prefix(node, settings.sdks)
             if prefix is not None:
                 found.append((node.lineno, _LLM, _llm_import_message(prefix)))
         elif isinstance(node, ast.Call) and _is_sdk_call(node.func, roots, constructed):
@@ -356,13 +356,17 @@ def _llm_aliases(
                 if alias.asname is None or alias.name == prefix or alias.name.startswith(prefix + "."):
                     roots[local] = prefix
         elif isinstance(node, ast.ImportFrom) and node.module:
-            prefix = _sdk_prefix(node.module, sdks)
-            if prefix is None:
-                continue
+            module_prefix = _sdk_prefix(node.module, sdks)
             for alias in node.names:
                 if alias.name == "*":
                     continue
-                constructed[alias.asname or alias.name] = prefix
+                local = alias.asname or alias.name
+                if module_prefix is not None:
+                    constructed[local] = module_prefix
+                    continue
+                child_prefix = _sdk_prefix(f"{node.module}.{alias.name}", sdks)
+                if child_prefix is not None:
+                    roots[local] = child_prefix
     return roots, constructed
 
 
@@ -373,6 +377,21 @@ def _is_sdk_call(func: ast.AST, roots: dict[str, str], constructed: dict[str, st
     while isinstance(root, ast.Attribute):
         root = root.value
     return isinstance(root, ast.Name) and root.id in roots
+
+
+def _import_from_prefix(node: ast.ImportFrom, sdks: tuple[str, ...]) -> str | None:
+    if not node.module:
+        return None
+    prefix = _sdk_prefix(node.module, sdks)
+    if prefix is not None:
+        return prefix
+    for alias in node.names:
+        if alias.name == "*":
+            continue
+        prefix = _sdk_prefix(f"{node.module}.{alias.name}", sdks)
+        if prefix is not None:
+            return prefix
+    return None
 
 
 def _sdk_prefix(module: str, sdks: tuple[str, ...]) -> str | None:
@@ -387,24 +406,37 @@ def _llm_import_message(prefix: str) -> str:
 
 
 def _path_allowed(path: str, patterns: tuple[str, ...]) -> bool:
-    pure = PurePosixPath(path.replace("\\", "/"))
+    parts = PurePosixPath(path.replace("\\", "/")).parts
     for pattern in patterns:
         cleaned = pattern.replace("\\", "/").strip()
         if not cleaned:
             continue
         if cleaned.endswith("/"):
-            directory = cleaned.strip("/")
-            if directory and directory in pure.parts[:-1]:
+            directory = _pattern_parts(cleaned)
+            if directory and _has_component_sequence(parts[:-1], directory):
                 return True
             continue
-        if "/" in cleaned:
-            suffix = cleaned.lstrip("./")
-            if pure.as_posix().endswith(suffix):
+        wanted = _pattern_parts(cleaned)
+        if not wanted:
+            continue
+        if len(wanted) == 1:
+            if parts and parts[-1] == wanted[0]:
                 return True
             continue
-        if pure.name == cleaned:
+        if len(parts) >= len(wanted) and parts[-len(wanted) :] == wanted:
             return True
     return False
+
+
+def _pattern_parts(pattern: str) -> tuple[str, ...]:
+    return tuple(part for part in PurePosixPath(pattern).parts if part not in {"/", "."})
+
+
+def _has_component_sequence(parts: tuple[str, ...], wanted: tuple[str, ...]) -> bool:
+    width = len(wanted)
+    if width == 0 or width > len(parts):
+        return False
+    return any(parts[index : index + width] == wanted for index in range(len(parts) - width + 1))
 
 
 _SQL = "PY-SQL-NO-INTERPOLATION"

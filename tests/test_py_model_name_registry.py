@@ -40,3 +40,22 @@ def test_model_ids_ignore_non_ids():
 def test_model_ids_allow_registry_module():
     assert flagged(REGISTRY, RULE, _enabled(["registry.py"])) == []
     assert flagged(CALLER, RULE, _enabled(["registry.py"]))
+
+
+def test_model_allowlist_rejects_suffix_lookalike(tmp_path):
+    source = 'PRIMARY = "gpt-4o"\n'
+    allowed = tmp_path / "app" / "gateway.py"
+    lookalike = tmp_path / "notapp" / "gateway.py"
+    for path in (allowed, lookalike):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(source, encoding="utf-8")
+    file_rule = _enabled(["app/gateway.py"])
+    assert flagged(allowed, RULE, file_rule) == []
+    assert flagged(lookalike, RULE, file_rule)
+
+
+def test_model_allowlist_matches_multipart_directory(tmp_path):
+    nested = tmp_path / "app" / "gateway" / "client.py"
+    nested.parent.mkdir(parents=True, exist_ok=True)
+    nested.write_text('PRIMARY = "gpt-4o"\n', encoding="utf-8")
+    assert flagged(nested, RULE, _enabled(["app/gateway/"])) == []
