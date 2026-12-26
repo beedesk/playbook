@@ -2,7 +2,7 @@
 
 ## How we work
 
-The PM starts every feature issue or work item with the template below. Name the most important outcome and the first thing a reviewer should try. For a small task, a sentence and one acceptance check may be enough. Omit unused fields.
+The PM starts every feature issue or work item with the template below. Name the most important outcome and the first thing a reviewer should try. For a small task, a sentence and one acceptance check may be enough. Keep the three headings and omit unused fields.
 
 **Keep the goal visible.** Implement the highest-priority user journey first. If the prototype defines the experience, compare the running feature against it early. Say which details must match and where the implementer has discretion.
 
@@ -25,6 +25,18 @@ If the estimate no longer fits, surface the new estimate and a cheaper option. P
 
 **Discovery does not authorize reprioritization.** Explain which acceptance criterion or required guarantee a blocker prevents. Log unrelated defects as linked follow-ups and continue the assignment. If new evidence calls the goal itself into question, ask the PM to revisit it. Record any agreed priority change and its reason before redirecting the work.
 
+### Who maintains the issue
+
+The PM normally maintains all three parts of the issue body. If someone else takes over that duty, name them in a comment so everyone knows who reconciles updates. Maintaining the record grants no additional decision authority.
+
+- **Implementer:** Propose updates in comments. Report what works, what diverted the effort, what remains and the next useful step. Link evidence and flag changes to the forecast.
+- **Reviewer:** Comment on acceptance gaps, blockers and suggested follow-ups. Explain the impact of each blocker.
+- **PM:** Reconcile comments at meaningful handoffs, decisions and changes of direction. Keep the current state concise enough for a fresh worker to resume. Link detailed evidence and flag unresolved disagreements. Workers can continue authorized work without waiting for the PM to edit the issue.
+
+Keep Part 1 stable. A forecast belongs in Part 3. Changing the agreed budget, goal, priorities or acceptance criteria requires an explicit decision by someone with authority. The PM can decide within delegated limits and takes decisions beyond those limits to the product owner.
+
+Before the first revision, copy the full original Part 1 into Part 2, including the original estimate. On every revision, including after ancestor re-evaluation, append what changed and why, who authorized it and the supporting link. Then update Part 1 in the same edit. Preserve the original and all earlier entries. A proposal remains open in Part 3 until decided.
+
 ## Issue template
 
 Open this file on GitHub and press `y` to get a permalink. Replace `PLAYBOOK_COMMIT` below with the full commit ID from that URL when creating the issue.
@@ -32,12 +44,17 @@ Open this file on GitHub and press `y` to get a permalink. Replace `PLAYBOOK_COM
 ```markdown
 [Feature workflow](https://github.com/beedesk/playbook/blob/PLAYBOOK_COMMIT/workflows/feature.md#how-we-work)
 
+# Part 1 — Current assignment
+
 ## Primary goal
 What should the user be able to accomplish?
 
 ## Acceptance criteria, highest priority first
-- [ ] First user journey and observable result
-- [ ] Other required outcomes
+1. First user journey and observable result
+2. Other required outcomes
+
+## What must remain true
+Which behaviors, guarantees and contracts must survive this change?
 
 ## Reference
 Link the prototype, specification or example. What must match?
@@ -47,12 +64,9 @@ Where does the implementer have discretion?
 1. What should work first?
 2. What depends on it?
 
-## Explicitly deferred
-What can wait even if discovered during implementation or review?
-
 ## Scope and budget
 In scope:
-Estimated size:
+Agreed estimate:
 Reassessment threshold:
 
 ## Review instructions
@@ -60,12 +74,43 @@ Check the primary goal first. Mark each criterion passed, failed or unverified.
 Explain which defects block acceptance and why. Log other findings as linked
 follow-ups without changing the current priority.
 
+# Part 2 — Assignment history (append-only)
+
+## Original assignment
+Until the first revision, Part 1 is the original. Copy it here before editing it.
+
+## Revision history
+Date | previous wording → replacement | reason and impact | authorized by | decision link
+
+# Part 3 — Current state
+
+## Current status
+Last updated by and when:
+Phase and next meaningful step:
+Remaining work and revised forecast:
+
+## Progress against acceptance criteria
+Use the criterion numbers from Part 1. What passed, failed or remains unverified?
+
+## Diversions and discoveries
+What took us away from the plan? Why? What did we learn and what did it cost?
+
+## Explicitly deferred
+Keep this list current. For each item, give the reason and a tracking link.
+
+## Open questions
+Who can decide? What default do we propose? What can proceed meanwhile?
+
 ## Completion evidence
 Link a demonstration, screenshots or test results for each criterion.
 List remaining discrepancies, blockers and follow-up issues.
 ```
 
 ### Example — Books Register
+
+Illustrative handoff. The estimates, decisions and progress below are examples.
+
+#### Part 1 — Current assignment
 
 **Primary goal.** Deliver a usable account register that closely matches the approved interactive prototype.
 
@@ -76,14 +121,32 @@ List remaining discrepancies, blockers and follow-up issues.
 - [ ] The register displays the selected account’s actual transactions.
 - [ ] Side-by-side screenshots show the prototype and running implementation. Each remaining discrepancy is documented.
 
+**What must remain true.** Filtering preserves balances and account access boundaries.
+
 **Reference.** Link the approved prototype. Its layout and interactions are authoritative. The implementer can choose the component structure.
 
 **Execution priority.** Reproduce the register with representative rows first. Compare it with the prototype while changes are cheap. Connect real data, then repeat the same user journey.
 
-**Explicitly deferred.** Queue unrelated report improvements and new matching features separately.
-
-**Scope and budget.** For illustration, estimate 3 points for the register view and interactions. If the forecast exceeds 3 points, alert the PM with a revised estimate and a cheaper option. Continue independent work while the PM considers the trade-off.
+**Scope and budget.** Allow 5 points for the register view and interactions. If the forecast exceeds 5 points, alert the PM with a revised estimate and a cheaper option. Continue independent work while the PM considers the trade-off.
 
 **Review instructions.** Start with the side-by-side comparison. Verify filtering and transaction details against the selected account. Treat incorrect balances or exposure of another account’s restricted data as blockers. Link unrelated findings separately.
 
-**Completion evidence.** Attach the screenshots, a recording of the filter and inspection steps, and the results of checking the displayed rows against the account. Link any follow-up issues.
+#### Part 2 — Assignment history
+
+**Original assignment.** In a live issue, paste the entire original Part 1 here. In this example the original estimate and reassessment threshold were both 3 points.
+
+**Revision 1.** The product owner raised the estimate and threshold from 3 to 5 points after the first comparison exposed a layout problem with long descriptions. The visual criteria stayed intact. Link the decision and comparison here.
+
+#### Part 3 — Current state
+
+**Status.** PM update after the first comparison. Happy path in progress. About 2 points remain. Next, connect the selected account and repeat the comparison.
+
+**Progress.** Layout still fails on long rows. Filtering works on sample rows. Real account data and the final comparison remain unverified.
+
+**Diversion.** Investigating a balance discrepancy took half a point. The sample rows had inconsistent totals. The implementer corrected the fixture and resumed the layout work.
+
+**Explicitly deferred.** Link the separate report and matching requests here. Neither is needed to inspect a transaction.
+
+**Open question.** Should long descriptions wrap? The implementer proposes truncating them in the list and showing the full text in details. Data integration can proceed while the PM decides.
+
+**Completion evidence.** Link the first comparison now. Add the final screenshots, interaction recording and account checks as they become available.
