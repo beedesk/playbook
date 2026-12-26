@@ -2,7 +2,7 @@
 
 ## How we work
 
-The PM starts every feature issue or work item with the template below. Name the most important outcome and the first thing a reviewer should try. For a small task, a sentence and one acceptance check may be enough. Keep the three headings and omit unused fields.
+The PM starts every feature issue or work item with the template below. Name the most important outcome and the first thing a reviewer should try. For a small task, a sentence and one acceptance check may be enough. Keep the four headings and omit unused fields.
 
 **Keep the goal visible.** Implement the highest-priority user journey first. If the prototype defines the experience, compare the running feature against it early. Say which details must match and where the implementer has discretion.
 
@@ -27,7 +27,7 @@ If the estimate no longer fits, surface the new estimate and a cheaper option. I
 
 ### Who maintains the issue
 
-The PM normally maintains all three parts of the issue body. If someone else takes over that duty, name them in a comment so everyone knows who reconciles updates. Maintaining the record grants no additional decision authority.
+The PM normally maintains all four parts of the issue body. If someone else takes over that duty, name them in a comment so everyone knows who reconciles updates. Maintaining the record grants no additional decision authority.
 
 - **Implementer:** Propose updates in comments. Report what works, what diverted the effort, what remains and the next useful step. Link evidence and flag changes to the forecast.
 - **Reviewer:** Comment on acceptance gaps, blockers and suggested follow-ups. Explain the impact of each blocker.
@@ -36,6 +36,8 @@ The PM normally maintains all three parts of the issue body. If someone else tak
 Keep Part 1 stable. A forecast belongs in Part 3. Changing the agreed budget, goal, priorities or acceptance criteria requires an explicit decision by someone with authority. The PM can decide within delegated limits and takes decisions beyond those limits to the product owner.
 
 Before the first revision, copy the full original Part 1 into Part 2, including the original estimate. On every revision, including after [ancestor re-evaluation](ancestor-re-evaluation.md), append what changed and why, who authorized it and the supporting link. Then update Part 1 in the same edit. Preserve the original and all earlier entries. A proposal remains open in Part 3 until decided.
+
+For each [ancestor re-evaluation](ancestor-re-evaluation.md), the implementer and PM each post their assessment in a comment. The PM indexes both comments and the outcome in Part 4. Keep the detailed discussion in the comments so the next worker can scan the issue quickly.
 
 ## Issue template
 
@@ -104,6 +106,15 @@ Who can decide? What default do we propose? What can proceed meanwhile?
 ## Completion evidence
 Link a demonstration, screenshots or test results for each criterion.
 List remaining discrepancies, blockers and follow-up issues.
+
+# Part 4 — Ancestor re-evaluations
+
+Use one row per question per re-evaluation round. Link directly to comments.
+Keep the same question ID across rounds. Preserve earlier rows.
+
+| Question | Round / date | Implementer | PM | Outcome / next test |
+| --- | --- | --- | --- | --- |
+| A. [decision to revisit] | 1 / [date] | [comment link] | [comment link] | [decision or next-test link] |
 ```
 
 ### Example — Books Register
@@ -150,3 +161,12 @@ Illustrative handoff. The estimates, decisions and progress below are examples.
 **Open question.** Should long descriptions wrap? The implementer proposes truncating them in the list and showing the full text in details. Data integration can proceed while the PM decides.
 
 **Completion evidence.** Link the first comparison now. Add the final screenshots, interaction recording and account checks as they become available.
+
+#### Part 4 — Ancestor re-evaluations
+
+Illustrative entries. Replace the comment labels with permalinks in a live issue.
+
+| Question | Round / date | Implementer | PM | Outcome / next test |
+| --- | --- | --- | --- | --- |
+| A. Must each control handle unsaved edits separately? | 1 / Dec 24 | Reproduction comment | User journey comment | Test a second exit with the same unsaved memo. |
+| A. Same question | 2 / Dec 25 | Second exit result | Scope assessment | Both exits lost edits. Reuse the draft guard. Acceptance criteria unchanged. |

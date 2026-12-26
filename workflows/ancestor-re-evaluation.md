@@ -12,6 +12,17 @@ Look earlier if successive fixes move the same problem around, exceptions multip
 
 **The threshold triggers a question. It neither stops work nor increases the budget.** Keep making progress on useful, reversible work within the assignment. If the next step needs approval, isolate that step and continue elsewhere. Do not repeat the same review every round without new evidence.
 
+## Two perspectives
+
+When a re-evaluation starts, **the implementer and PM each post a separate assessment** on the issue, PR or merge request. Form the first assessment independently when practical. Either can start. Neither needs to wait for the other to continue authorized work.
+
+- **Implementer:** Which technical choices keep producing the same difficulty? What could we replace, simplify or reuse?
+- **PM:** Revisit the original request. Are we still answering it? Could we change the sequence, recombine the work or learn enough with a smaller experiment?
+
+Both can question any ancestor. A reviewer can contribute another perspective. If roles change, name the role you held for this assessment and keep earlier contributions attributed to their authors.
+
+For exploratory work, ask what evidence would support or rule out the approach. A better checker may expose a bad candidate while leaving the original feasibility question unanswered.
+
 ## How to reconsider a decision
 
 Start with a short comment. A full redesign is rarely needed to decide whether a closer look is worthwhile.
@@ -29,7 +40,14 @@ Anyone can raise the question. The implementer can make reversible changes withi
 
 Post the recommendation early and continue authorized work while waiting. **Silence is not approval, but also not a license to wait.** A proposed experiment does not by itself authorize extra spending or a change of goal.
 
-Keep the open question and current forecast in the issue’s current state. Once decided, record the reason and decision link, even if the choice is to stay the course. Before revising the assignment, preserve the original in the middle history section. Append the previous and replacement decisions, impact and authorizer. Update the current assignment and flag affected downstream work for review. Preserve useful evidence from superseded attempts.
+## Record each round
+
+The PM maintains the [feature issue](feature.md#issue-template). Put the detailed reasoning and evidence in comments. Use Part 4 as an index.
+
+- Give each question an ID. Add a row for the first round as soon as an assessment arrives. Mark missing links pending. Link both assessments and the PM’s reconciliation, including any disagreement or alternative worth preserving.
+- If the evidence is inconclusive, name the smallest next test and keep the question open in Part 3. When new evidence warrants another assessment, append a row under the same ID. Each participant can comment briefly on what changed. A different ancestor gets its own ID.
+- A re-evaluation round is one pass at a question, even if it takes several comments. Count implementation rounds separately for the effort trigger.
+- Record the outcome and reason in a linked comment, including a decision to stay the course. Append the decision and authorizer to Part 2. If the assignment changes, preserve the original before updating Part 1 and flag affected downstream work. Refresh the current forecast and next step in Part 3.
 
 ## Example — Django-trusts
 
@@ -44,6 +62,8 @@ While that decision was open, the implementer could keep collecting permission e
 ```markdown
 I am [nickname], acting as [role].
 
+Question ID and re-evaluation round:
+Original goal and what remains uncertain:
 Decision worth reopening and original reason:
 New evidence and what must remain true:
 Continue as planned vs. change course, including downstream costs:
