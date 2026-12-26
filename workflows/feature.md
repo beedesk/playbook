@@ -6,7 +6,9 @@ The PM starts every feature issue or work item with the template below. Name the
 
 **Keep the goal visible.** Implement the highest-priority user journey first. If the prototype defines the experience, compare the running feature against it early. Say which details must match and where the implementer has discretion.
 
-**Bias toward action.** Make inexpensive, reversible decisions independently. When a decision matters, tell the PM what you recommend, what you are assuming and what you will do meanwhile. Continue under that assumption within your authority. **Silence is not approval, but also not a license to wait.**
+**Bias toward action.** Before coding, the implementer reads the goal, reference and acceptance checks together. Identify what needs clarification up front. Ask the PM early, grouping questions that could change the approach or the definition of success. Include a proposed default for each. Start work immediately and proceed as far as possible while answers are pending.
+
+Make inexpensive, reversible decisions independently. When a decision matters, tell the PM what you recommend, what you are assuming and what you will do meanwhile. Continue under that assumption within your authority. **Silence is not approval, but also not a license to wait.**
 
 If the estimate no longer fits, surface the new estimate and a cheaper option. Pause only the work that would cross an approval boundary, risk irreversible harm or commit substantial resources to an uncertain direction. Keep moving on independent work.
 
@@ -28,13 +30,51 @@ What should the user be able to accomplish?
 - [ ] First user journey and observable result
 - [ ] Other required outcomes
 
-## Reference and scope
-Which parts of the reference must match? What can wait?
+## Reference
+Link the prototype, specification or example. What must match?
+Where does the implementer have discretion?
 
-## Execution
-What comes first? What is the estimate and when should we reassess?
+## Execution priority
+1. What should work first?
+2. What depends on it?
+
+## Explicitly deferred
+What can wait even if discovered during implementation or review?
+
+## Scope and budget
+In scope:
+Estimated size:
+Reassessment threshold:
+
+## Review instructions
+Check the primary goal first. Mark each criterion passed, failed or unverified.
+Explain which defects block acceptance and why. Log other findings as linked
+follow-ups without changing the current priority.
 
 ## Completion evidence
-Link the demonstration, screenshots or test results for each criterion.
+Link a demonstration, screenshots or test results for each criterion.
 List remaining discrepancies, blockers and follow-up issues.
 ```
+
+### Example — Books Register
+
+**Primary goal.** Deliver a usable account register that closely matches the approved interactive prototype.
+
+**Acceptance criteria, highest priority first**
+
+- [ ] Visual layout, information density and hierarchy match the prototype at the same window size.
+- [ ] A user can filter the register and inspect a transaction as demonstrated.
+- [ ] The register displays the selected account’s actual transactions.
+- [ ] Side-by-side screenshots show the prototype and running implementation. Each remaining discrepancy is documented.
+
+**Reference.** Link the approved prototype. Its layout and interactions are authoritative. The implementer can choose the component structure.
+
+**Execution priority.** Reproduce the register with representative rows first. Compare it with the prototype while changes are cheap. Connect real data, then repeat the same user journey.
+
+**Explicitly deferred.** Queue unrelated report improvements and new matching features separately.
+
+**Scope and budget.** For illustration, estimate 3 points for the register view and interactions. If the forecast exceeds 3 points, alert the PM with a revised estimate and a cheaper option. Continue independent work while the PM considers the trade-off.
+
+**Review instructions.** Start with the side-by-side comparison. Verify filtering and transaction details against the selected account. Treat incorrect balances or exposure of another account’s restricted data as blockers. Link unrelated findings separately.
+
+**Completion evidence.** Attach the screenshots, a recording of the filter and inspection steps, and the results of checking the displayed rows against the account. Link any follow-up issues.
