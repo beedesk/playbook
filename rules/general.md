@@ -63,12 +63,13 @@
 - **Enforced by:** manual review
 - **Evidence:** [django-trusts-zero #64](https://github.com/django-trusts/django-trusts-zero/pull/64) allowlisted `trusts.utils`. [`scripts/check_public_core_api.py`](https://github.com/django-trusts/django-trusts-zero/blob/21c3a32737e7334996c1c546e6ee28361095d343/scripts/check_public_core_api.py) drops that module from the public allowlist.
 
-## GEN-COMMIT-IDENTITY: commit as the configured bot
+## GEN-COMMIT-IDENTITY: commit as `<model nickname> For Thomas`
 
-- **Rule:** The git author and committer are `<bot-name> <bot-email>`, set with repo-local `user.name` and `user.email`.
-- **Why:** The environment default is a different identity. The author line has to name the bot the maintainer runs.
-- **Applies to:** Every commit a bot pushes.
-- **Exceptions:** The host may attribute the address to an account, the signing key may belong to a different author, and a commit-msg hook may append a co-author trailer.
+- **Rule:** For GitHub and GitLab, set repo-local `user.name` and `user.email` to match the identity assigned to your MCP connection. Use a name and email that both identify your model nickname (for example, Chat, Codex or Grok). Check the author and committer on your own commits.
+- **Shared connections:** When the implementer and reviewer share an MCP connection, start every issue, pull request or merge request comment with your nickname and role. For example, “I am Chat, acting as PM for the Coolest project.”
+- **Why:** The account alone cannot tell us who implemented a change, who reviewed it or who made a decision when agents share a connection.
+- **Applies to:** Agents contributing through GitHub or GitLab.
+- **Exceptions:** A host may set the committer automatically. Preserve the original author when applying someone else’s work.
 - **Enforced by:** manual review
 - **Evidence:** none recorded
 
