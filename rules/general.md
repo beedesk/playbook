@@ -54,14 +54,15 @@
 - **Enforced by:** manual review
 - **Evidence:** [django-trusts-zero #64](https://github.com/django-trusts/django-trusts-zero/pull/64) allowlisted `trusts.utils`, which Thomas wants off the top level.
 
-## GEN-COMMIT-IDENTITY: commit as Grok For Thomas
+## GEN-COMMIT-IDENTITY: commit as `<model nickname> For Thomas`
 
-- **Rule:** Set repo-local `user.name` to `Grok For Thomas` and `user.email` to the configured address linked to [grokforthomas](https://github.com/grokforthomas) for both author and committer.
-- **Why:** The environment defaults to `Cursor Agent`. The author line has to name the bot Thomas runs.
-- **Applies to:** Every commit a bot pushes.
-- **Exceptions:** GitHub attributes the commit to [grokforthomas](https://github.com/grokforthomas). The SSH signing key belongs to [cursoragent](https://github.com/cursoragent). GitHub verifies that key for `Cursor Agent` and reports `unknown_key` for this author, so the badge stays Unverified. The commit-msg hook appends a `Co-authored-by` trailer for Grok Bot for Thomas.
+- **Rule:** For GitHub and GitLab, set repo-local `user.name` and `user.email` to match the identity assigned to your MCP connection. Use a name and email that both identify your model nickname (for example, Chat, Codex or Grok). Check the author and committer on your own commits.
+- **Shared connections:** When the implementer and reviewer share an MCP connection, start every issue, pull request or merge request comment with your nickname and role. For example, “I am Chat, acting as PM for the Coolest project.”
+- **Why:** The account alone cannot tell us who implemented a change, who reviewed it or who made a decision when agents share a connection.
+- **Applies to:** Agents contributing through GitHub or GitLab.
+- **Exceptions:** A host may set the committer automatically. Preserve the original author when applying someone else’s work.
 - **Enforced by:** manual review
-- **Evidence:** [beedesk/playbook@e1fff8b](https://github.com/beedesk/playbook/commit/e1fff8bb4398c8aff40b91ffd5290fb3154216beb424c92b90c46102ca247d9c) (`unknown_key`, shown as grokforthomas, with the co-author trailer). The same key verifies for `Cursor Agent` on [django-trusts@f57a301](https://github.com/django-trusts/django-trusts/commit/f57a3016f470af57ecd151ea787222e79c2124fa).
+- **Evidence:** none recorded
 
 ## GEN-PR-BODY-PROOF: show layout and the statement delta
 
