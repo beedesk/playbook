@@ -19,7 +19,7 @@ The PM starts every feature issue or work item with the template below. Name the
 
 Make inexpensive, reversible decisions independently. When a decision matters, tell the PM what you recommend, what you are assuming and what you will do meanwhile. Continue under that assumption within your authority. **Silence is not approval, but also not a license to wait.**
 
-If the estimate no longer fits, surface the new estimate and a cheaper option. Pause only the work that would cross an approval boundary, risk irreversible harm or commit substantial resources to an uncertain direction. Keep moving on independent work.
+If the estimate no longer fits, surface the new estimate and a cheaper option. If repeated fixes point to an earlier decision, use [ancestor re-evaluation](ancestor-re-evaluation.md) to reconsider it while independent work continues. Pause only the work that would cross an approval boundary, risk irreversible harm or commit substantial resources to an uncertain direction. Keep moving on independent work.
 
 **Review the goal first.** Report which acceptance checks pass, fail or remain unverified. Show the actual result. A passing test suite alone cannot demonstrate that a UI matches its prototype.
 
@@ -35,7 +35,7 @@ The PM normally maintains all three parts of the issue body. If someone else tak
 
 Keep Part 1 stable. A forecast belongs in Part 3. Changing the agreed budget, goal, priorities or acceptance criteria requires an explicit decision by someone with authority. The PM can decide within delegated limits and takes decisions beyond those limits to the product owner.
 
-Before the first revision, copy the full original Part 1 into Part 2, including the original estimate. On every revision, including after ancestor re-evaluation, append what changed and why, who authorized it and the supporting link. Then update Part 1 in the same edit. Preserve the original and all earlier entries. A proposal remains open in Part 3 until decided.
+Before the first revision, copy the full original Part 1 into Part 2, including the original estimate. On every revision, including after [ancestor re-evaluation](ancestor-re-evaluation.md), append what changed and why, who authorized it and the supporting link. Then update Part 1 in the same edit. Preserve the original and all earlier entries. A proposal remains open in Part 3 until decided.
 
 ## Issue template
 
