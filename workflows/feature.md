@@ -6,6 +6,15 @@ The PM starts every feature issue or work item with the template below. Name the
 
 **Keep the goal visible.** Implement the highest-priority user journey first. If the prototype defines the experience, compare the running feature against it early. Say which details must match and where the implementer has discretion.
 
+**Define what must remain true.** Include the behavior, data guarantees and public contracts the change must preserve in the acceptance criteria. Leave room to replace internal mechanisms, especially during refactoring.
+
+**Test the riskiest assumption early.** Find the smallest realistic test that could change the plan. For a downloader, demonstrate that a user can record a task, restart the app and repeat the download on a real site before investing in scheduling.
+
+**Use two phases when useful.** In the execution plan, say what would demonstrate each phase.
+
+1. **Happy path.** Get the primary user journey working end to end. Show it early. Record edge cases as you find them and keep moving unless they block the demonstration or violate a required guarantee.
+2. **Correctness.** Cover the remaining acceptance criteria, including relevant failures, recovery and regressions. Verify what must remain true. A successful demonstration completes phase one only.
+
 **Bias toward action.** Before coding, the implementer reads the goal, reference and acceptance checks together. Identify what needs clarification up front. Ask the PM early, grouping questions that could change the approach or the definition of success. Include a proposed default for each. Start work immediately and proceed as far as possible while answers are pending.
 
 Make inexpensive, reversible decisions independently. When a decision matters, tell the PM what you recommend, what you are assuming and what you will do meanwhile. Continue under that assumption within your authority. **Silence is not approval, but also not a license to wait.**
@@ -14,7 +23,7 @@ If the estimate no longer fits, surface the new estimate and a cheaper option. P
 
 **Review the goal first.** Report which acceptance checks pass, fail or remain unverified. Show the actual result. A passing test suite alone cannot demonstrate that a UI matches its prototype.
 
-Log new defects as linked follow-ups. Explain what each blocker prevents, including any safety or data integrity risk. If new evidence calls the goal itself into question, ask the PM to revisit it. Record any agreed priority change and its reason before redirecting the work.
+**Discovery does not authorize reprioritization.** Explain which acceptance criterion or required guarantee a blocker prevents. Log unrelated defects as linked follow-ups and continue the assignment. If new evidence calls the goal itself into question, ask the PM to revisit it. Record any agreed priority change and its reason before redirecting the work.
 
 ## Issue template
 
