@@ -1,13 +1,13 @@
 # General
 
-## GEN-PR-PROCESS: drafts, merge commits, bots do not merge
+## GEN-PR-PROCESS: ready for review, merge commits, bots do not merge
 
-- **Rule:** Bot pull requests stay drafts until the maintainer says otherwise. History moves by merge commits only: no rebase, no force-push. Bots never merge. Several open pull requests at once is fine for now, because any one of them is easy to drop.
-- **Why:** A draft can be discarded without rewriting shared history.
+- **Rule:** Bots open pull requests as **Ready for review** following the [feature workflow](../workflows/feature.md#how-we-work). Bots may have several pull requests open at once. Use merge commits only. Never rebase or force-push. Bots never merge.
+- **Why:** Reviewers can tell when to start and can compare fixes against the last reviewed commit.
 - **Applies to:** Every bot that opens a pull request.
-- **Exceptions:** none
+- **Exceptions:** If feasibility is uncertain, a bot may open an experimental draft early. First review starts when the bot marks it **Ready for review**.
 - **Enforced by:** manual review
-- **Evidence:** none recorded
+- **Evidence:** [Chat's explanation of the change](https://github.com/beedesk/playbook/pull/6#issuecomment-8210641143). The draft-to-ready handoff was unclear, and Thomas approved opening PRs as Ready for review on 2026-12-30.
 
 ## GEN-BRANCH-INFLIGHT: branch from the newest in-flight work
 
