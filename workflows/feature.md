@@ -21,7 +21,9 @@ Make inexpensive, reversible decisions independently. When a decision matters, t
 
 If the estimate no longer fits, surface the new estimate and a cheaper option. If repeated fixes point to an earlier decision, use [ancestor re-evaluation](ancestor-re-evaluation.md) to reconsider it while independent work continues. Pause only the work that would cross an approval boundary, risk irreversible harm or commit substantial resources to an uncertain direction. Keep moving on independent work.
 
-**First review.** Work on a feature branch and push commits as you go. Open the pull request (PR) only when the change is ready for review. Opening the PR starts the first review. Share early demos and questions on the issue without starting a review.
+**First review.** Push commits to the feature branch as you go. Share early demos and questions on the issue or directly with the PM if there is no issue. To avoid repeated reviews of unfinished work, check the change against the acceptance criteria and run the relevant tests locally. Then open the pull request (PR) as **Ready for review** to start the first review.
+
+**Experimental drafts.** If feasibility is uncertain, you may open a draft PR early. Reviewers begin the first review only when the implementer completes the same checks and marks the PR **Ready for review**.
 
 **Re-review.** Push fixes as new commits on the same branch. When the fixes are ready, the implementer must post a PR comment explicitly requesting re-review, summarizing what changed and giving the new head SHA. Reviewers wait for that comment. Intermediate commits, CI results and progress updates do not trigger re-review. Review the changes since the last reviewed SHA and any behavior they affect.
 
