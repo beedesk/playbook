@@ -28,7 +28,7 @@ Each new rule ships with an automated check and a test that fails when the viola
 2. Put a cross-language rule in [general.md](general.md). Put a language rule in `rules/<language>.md`, and create that file for the first rule of a language.
 3. Add `## <ID>: <short title>`. Keep the ID forever. Do not rename it.
 4. Fill the six fields. Link the check. Leave its logic in the test.
-5. Open the pull request as **Ready for review** after the [local checks](../workflows/feature.md#how-we-work). The body carries a layout check and the statement delta ([GEN-PR-BODY-PROOF](general.md#gen-pr-body-proof-show-layout-and-the-statement-delta)). Bots do not merge ([GEN-PR-PROCESS](general.md#gen-pr-process-drafts-merge-commits-bots-do-not-merge)).
+5. Open the pull request as **Ready for review** after the [local checks](../workflows/feature.md#how-we-work). The body carries a layout check and the statement delta ([GEN-PR-BODY-PROOF](general.md#gen-pr-body-proof-show-layout-and-the-statement-delta)). Bots do not merge ([GEN-PR-PROCESS](general.md#gen-pr-process-ready-for-review-merge-commits-bots-do-not-merge)).
 
 ## Install the Python checks
 
