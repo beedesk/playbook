@@ -19,7 +19,7 @@ When a re-evaluation starts, **the implementer and PM each post a separate asses
 - **Implementer:** Which technical choices keep producing the same difficulty? What could we replace, simplify or reuse?
 - **PM:** Revisit the original request. Are we still answering it? Could we change the sequence, recombine the work or learn enough with a smaller experiment?
 
-Both can question any ancestor. A reviewer can contribute another perspective. If roles change, name the role you held for this assessment and keep earlier contributions attributed to their authors.
+Any role can question an ancestor. A separate reviewer may contribute an independent assessment. If roles change, name the role you held for this assessment and keep earlier contributions attributed to their authors.
 
 For exploratory work, ask what evidence would support or rule out the approach. A better checker may expose a bad candidate while leaving the original feasibility question unanswered.
 
