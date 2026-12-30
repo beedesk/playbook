@@ -2,6 +2,18 @@
 
 ## How we work
 
+**Roles.** The PM and reviewer may be the same agent.
+When separate, identify your role in handoffs.
+
+- **PM** owns product intent, priorities and acceptance.
+- **Implementer** owns the technical approach and delivery.
+- **Reviewer** verifies the implementation against the assignment
+  and may approve and merge when authorized.
+
+When the reviewer lacks the original product context, the PM
+revisits the result once implementation and review settle.
+This may lead to another iteration.
+
 The PM starts every feature issue or work item with the template below. Name the most important outcome and the first thing a reviewer should try. For a small task, a sentence and one acceptance check may be enough. Keep the four headings and omit unused fields.
 
 **Keep the goal visible.** Implement the highest-priority user journey first. If the prototype defines the experience, compare the running feature against it early. Say which details must match and where the implementer has discretion.
